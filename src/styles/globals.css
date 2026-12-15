@@ -1527,3 +1527,31 @@ li.slide {
     font-size: 1.1rem;
   }
 }
+
+/* The frame follows the intrinsic 3:2 photo as object-fit: cover crops it. */
+.heart-photo-frame {
+  position: absolute;
+  width: max(100%, calc(clamp(700px, 100vh, 1000px) * 1.5));
+  height: max(clamp(700px, 100vh, 1000px), calc(100vw / 1.5));
+  left: 50%;
+  top: calc(clamp(700px, 100vh, 1000px) / 2);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9;
+}
+.heart-marker {
+  position: absolute;
+  left: 55.8%;
+  top: 44.5%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e65074;
+  color: white;
+  font-size: 24px;
+  cursor: default;
+  pointer-events: auto;
+}

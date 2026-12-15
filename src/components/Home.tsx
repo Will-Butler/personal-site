@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import homeImage from "../../public/IndiaMountainFullBody.jpg";
 import croppedImage from "../../public/HomePageCroppedBody.png";
 import { openSans, montserrat, playfairDisplay } from "../styles/fonts";
@@ -228,6 +229,11 @@ const Home = () => {
         priority
         fill
       />
+
+      {/* Temporary visible marker for checking placement before making it invisible. */}
+      <div className="heart-photo-frame">
+        <Link href="/heart" prefetch={false} className="heart-marker" aria-label="Open a hidden page">♥</Link>
+      </div>
 
       <h1 className={`home-first-name ${openSans.className}`}>
         <span id="letter-w">W</span>

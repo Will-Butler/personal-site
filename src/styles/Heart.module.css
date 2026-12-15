@@ -1,0 +1,17 @@
+.page { min-height: 100vh; background: #faf6f3; color: #3d3032; padding: 4rem 1.25rem 6rem; }
+.content { max-width: 660px; margin: 0 auto; }
+.eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .7rem; color: #946f70; }
+.heading { font-size: clamp(3rem, 11vw, 5.5rem); line-height: 1.1; margin: .8rem 0 1.5rem; }
+.message { line-height: 1.8; max-width: 36rem; margin-bottom: 2rem; }
+.form { display: grid; gap: .6rem; max-width: 26rem; }
+.form input { border: 1px solid #cdbbbb; border-radius: .35rem; background: white; padding: .8rem; font-size: 1rem; }
+.form button { background: #765457; color: white; border-radius: .35rem; padding: .8rem 1rem; margin-top: .5rem; }
+.form button:disabled { opacity: .6; }
+.error { color: #9b313b; font-size: .9rem; }
+.gallery { display: grid; gap: 1.25rem; }
+.card { background: white; border: 1px solid #ede1dc; border-radius: .7rem; padding: 1.25rem; }
+.card time { color: #876e70; font-size: .8rem; }
+.card h2 { font-size: 1.6rem; margin: .4rem 0 1rem; }
+.card video { display: block; width: 100%; max-height: 70vh; background: #211b1b; border-radius: .3rem; }
+.soon { padding: 2rem 0; color: #876e70; }
+.logout { text-decoration: underline; margin-top: 2rem; font-size: .85rem; color: #765457; }

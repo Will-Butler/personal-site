@@ -8,11 +8,11 @@ function App({Component, pageProps}: AppProps) {
   useEffect(() => {
     setIsServer(false);
   }, []);
-  if (isServer) return null;
+  if (isServer && (Component as any).heartPage !== true) return null;
 
   return (
     <div suppressHydrationWarning>
-      {typeof window === 'undefined' ? null : 
+      {typeof window === 'undefined' && (Component as any).heartPage !== true ? null :
       <>
         <Component {...pageProps}/> 
         <Analytics /> 
