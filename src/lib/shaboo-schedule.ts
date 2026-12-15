@@ -8,7 +8,7 @@ export const schedule = [
   { key: '05', file: '05-shaboo.mp4', title: 'Where "Shaboo" came from', unlockAt: '2027-02-08T00:00:00-05:00' },
   { key: '06', file: '06-valentines.mp4', title: "Happy Valentine's Day", unlockAt: '2027-02-14T00:00:00-05:00' },
   { key: '07', file: '07-halfway.mp4', title: 'Halfway there', unlockAt: '2027-02-15T00:00:00-05:00' },
-  { key: '08', file: '08-nobody-notices.mp4', title: 'Things you think nobody notices', unlockAt: '2027-02-22T00:00:00-05:00' },
+  { key: '08', file: '08-little-things.mp4', title: 'Things you think nobody notices', unlockAt: '2027-02-22T00:00:00-05:00' },
   { key: '09', file: '09-places.mp4', title: 'Places I want to go with you', unlockAt: '2027-03-01T00:00:00-05:00' },
   { key: '10', file: '10-forgotten-memory.mp4', title: "A memory you've probably forgotten", unlockAt: '2027-03-08T00:00:00-05:00' },
   { key: '11', file: '11-our-songs.mp4', title: 'Our songs', unlockAt: '2027-03-15T00:00:00-04:00' },
