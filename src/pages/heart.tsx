@@ -4,7 +4,7 @@ import type { GetServerSideProps } from 'next';
 import { montserrat, playfairDisplay } from '@/styles/fonts';
 import styles from '@/styles/Heart.module.css';
 
-type Video = { key: string; title: string; unlockAt: string; available: boolean };
+type Video = { key: string; title: string; unlockAt: string; available: boolean; storageError: boolean };
 type Props = { loggedIn: boolean; videos: Video[]; remaining: number };
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ req, res }) => {
@@ -18,15 +18,16 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ req, res }
   const released = schedule.filter(entry => unlocked(entry, time));
   const videos = await Promise.all(released.map(async ({ key, title, unlockAt, file }) => {
     let available = false;
-    try { available = await videoExists(file); } catch { /* Keep the gallery usable if storage is temporarily unavailable. */ }
-    return { key, title, unlockAt, available };
+    let storageError = false;
+    try { available = await videoExists(file); } catch { storageError = true; }
+    return { key, title, unlockAt, available, storageError };
   }));
   return { props: { loggedIn: true, videos: videos.reverse(), remaining: schedule.length - released.length } };
 };
 
 function Player({ video }: { video: Video }) {
   const [failed, setFailed] = useState(!video.available);
-  return failed ? <p className={styles.soon}>Coming soon ♡</p> :
+  return failed ? <p className={styles.soon}>{video.storageError || video.available ? 'This video is temporarily unavailable. Please try again later.' : 'Coming soon ♡'}</p> :
     <video controls playsInline preload="metadata" src={`/api/heart/video/${video.key}`} onError={() => setFailed(true)} />;
 }
 
