@@ -230,9 +230,8 @@ const Home = () => {
         fill
       />
 
-      {/* Temporary visible marker for checking placement before making it invisible. */}
       <div className="heart-photo-frame">
-        <Link href="/heart" prefetch={false} className="heart-marker" aria-label="Open a hidden page">♥</Link>
+        <Link href="/heart" prefetch={false} className="heart-marker" aria-label="Open a hidden page" />
       </div>
 
       <h1 className={`home-first-name ${openSans.className}`}>

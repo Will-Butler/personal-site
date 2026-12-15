@@ -2,12 +2,14 @@
 const nextConfig = {
   reactStrictMode: true,
   async rewrites() {
-    return [
-      {
-        source: '/:any*',
-        destination: '/',
-      },
-    ];
+    return {
+      fallback: [
+        {
+          source: '/:any*',
+          destination: '/',
+        },
+      ],
+    };
   },
 };
 
